@@ -301,64 +301,86 @@
                         <li><a href="#">Home</a></li>
                         <li class="active">404 Error</li>
                     </ul>
-                    <h2 class="title">Error <span>Found</span></h2>
+                    <h1 class="title">Page <span>Lost!</span></h1>
                 </div>
                 <!-- Page Banner End -->
             </div>
 
-            <!-- Shape Icon Box Start -->
-            <div class="shape-icon-box">
-
-                <img class="icon-shape-1 animation-left" src="assets/images/shape/shape-5.png" alt="Shape">
-
-                <div class="box-content">
-                    <div class="box-wrapper">
-                        <i class="flaticon-badge"></i>
-                    </div>
-                </div>
-
-                <img class="icon-shape-2" src="assets/images/shape/shape-6.png" alt="Shape">
-
-            </div>
-            <!-- Shape Icon Box End -->
-
             <img class="shape-3" src="assets/images/shape/shape-24.png" alt="Shape">
 
-            <img class="shape-author" src="assets/images/author/author-11.jpg" alt="Shape">
+            <img class="shape-author" src="assets/images/resources-icon/icons-error.png" alt="Shape">
 
         </div>
         <!-- Page Banner End -->
 
         <!-- Error Start -->
-        <div class="section section-padding mt-n10">
-            <div class="container">
+        
+        <div class="error-section">
+    <div class="error-content">
+        <h5 class="fade-item sub-title">Page not found — but don’t panic.</h5>
+        <h2 class="fade-item main-title">We <span> are sorry</span> for the <span>error.</span></h2>
+        <p class="fade-item">Even the best explorers get lost sometimes.</p>
+        <a href="index.html" class="fade-item btn btn-primary btn-hover-dark btn-sm">Take Me Home</a>
+    </div>
+</div>
 
-                <!-- Error Wrapper Start -->
-                <div class="error-wrapper">
-                    <div class="row align-items-center">
-                        <div class="col-lg-6">
-                            <!-- Error Images Start -->
-                            <div class="error-images">
-                                <img src="assets/images/error.png" alt="Error">
-                            </div>
-                            <!-- Error Images End -->
-                        </div>
-                        <div class="col-lg-6">
-                            <!-- Error Content Start -->
-                            <div class="error-content">
-                                <h5 class="sub-title">This Page is Not Found.</h5>
-                                <h2 class="main-title">We are very sorry for error. We <span> can’t find this</span> page.</h2>
-                                <p>It has survived not only five centuries but also the leap into electronic typesetting.</p>
-                                <a href="index.html" class="btn btn-primary btn-hover-dark">Back To Home</a>
-                            </div>
-                            <!-- Error Content End -->
-                        </div>
-                    </div>
-                </div>
-                <!-- Error Wrapper End -->
+<style>
+    .error-section {
+        height: 100vh;  
+        width: 100%;
+        background: url('assets/images/error.webp') no-repeat center center;
+        background-size: cover;
+        position: relative;
+        display: flex;
+        align-items: flex-end;   
+        justify-content: flex-end; 
+        padding: 40px; 
+    }
 
-            </div>
-        </div>
+    .error-content {
+        max-width: 400px;
+        color: #fff;      
+        text-align: right; 
+    }
+
+
+    .error-content h2 span {
+        color: #ff4444; 
+    }
+
+    
+    .fade-item {
+       opacity: 0;
+       transform: translateY(20px);
+       transition: all 0.8s ease;
+    }
+
+
+    .fade-item.show {
+       opacity: 1;
+       color: #fff;
+       transform: translateY(0);
+    }
+</style>
+
+<script>
+
+const fadeItems = document.querySelectorAll(".fade-item");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    } else {
+      entry.target.classList.remove("show"); // 👈 allows replay on scroll back
+    }
+  });
+}, { threshold: 0.3 }); // trigger when 30% visible
+
+fadeItems.forEach((item) => observer.observe(item));
+</script>
+
+
         <!-- Error End -->
 
         <!-- Download App Start -->
@@ -376,8 +398,8 @@
 
                     <!-- Section Title Start -->
                     <div class="section-title section-title-white">
-                        <h5 class="sub-title">Ready to start?</h5>
-                        <h2 class="main-title">Download our mobile app. for easy to start your course.</h2>
+                        <h5 class="sub-title">Ready to grow?</h5>
+                        <h2 class="main-title">Your next course is just a click away – download the app and start learning instantly!</h2>
                     </div>
                     <!-- Section Title End -->
 
@@ -405,7 +427,7 @@
             <!-- Footer Widget Section Start -->
             <div class="footer-widget-section">
 
-                <img class="shape-1 animation-down" src="assets/images/shape/shape-21.png" alt="Shape">
+                
 
                 <div class="container">
                     <div class="row">
@@ -456,7 +478,7 @@
                                         <li><a href="#">Web Development</a></li>
                                         <li><a href="#">MENT Stack</a></li>
                                         <li><a href="#">CCNA</a></li>
-                                        <li><a href="#">Phyton</a></li>
+                                        <li><a href="#">Python</a></li>
                                         <li><a href="#">MS Office</a></li>
                                         <!-- <li><a href="#">MS Excel</a></li> -->
                                         <!-- <li><a href="#">MS PowerPoint</a></li> -->
@@ -488,7 +510,7 @@
 
                             <!-- Footer Widget Start -->
                             <div class="footer-widget">
-                                <h4 class="footer-widget-title">Subscribe</h4>
+                                <h4 class="footer-widget-title">Feedback</h4>
 
                                 <div class="widget-subscribe">
                                     <p>if you encounter any difficulties or have any suggestions, please feel free to reach out to me via email. Your feedback is valuable to us and helps us improve our services.</p>
@@ -496,7 +518,7 @@
                                     <div class="widget-form">
                                         <form action="#">
                                             <input type="text" placeholder="Email here">
-                                            <button class="btn btn-primary btn-hover-dark">Subscribe Now</button>
+                                            <button class="btn btn-primary btn-hover-dark">Send Now</button>
                                         </form>
                                     </div>
                                 </div>
@@ -507,7 +529,7 @@
                     </div>
                 </div>
 
-                <img class="shape-2 animation-left" src="assets/images/shape/shape-22.png" alt="Shape">
+                <!-- <img class="shape-2 animation-left" src="assets/images/shape/shape-22.png" alt="Shape"> -->
 
             </div>
             <!-- Footer Widget Section End -->
